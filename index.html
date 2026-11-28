@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studeren in Suriname</title>
+<style>
+:root{--n:#0b2545;--g:#e8b923;--bg:#f3f5f8;--c:#fff;--t:#1b2433;--m:#5b6779}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--t);background:var(--bg)}
+header{background:var(--n);color:#fff;position:sticky;top:0;z-index:5}
+.bar{max-width:1050px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 16px}
+.logo{font-weight:700;font-size:18px}.logo b{color:var(--g)}
+nav a{color:#dbe4f3;text-decoration:none;padding:6px 8px;border-radius:8px;font-size:14px}nav a:hover,nav a.on{background:#18386a;color:#fff}
+main{max-width:1050px;margin:auto;padding:16px}
+.hero{background:var(--n);color:#fff;border-radius:18px;padding:36px 24px;margin-bottom:20px}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,42px)}.hero p{max-width:620px;color:#cfdaee}
+.btn{display:inline-block;background:var(--g);color:#1b1b1b;border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;text-decoration:none;font-size:15px}
+.btn.s{background:#fff;color:var(--n)}
+.card{background:var(--c);border-radius:14px;padding:18px;box-shadow:0 1px 4px #0b25451a;margin-bottom:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+input,select{font:inherit;padding:9px;border:1px solid #c7cfdb;border-radius:8px;width:100%}
+label{font-size:14px;color:var(--m);display:block;margin:8px 0 3px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:#e7ecf5;margin:2px 4px 2px 0}
+.tag.w{background:#fff1c7}.res{border-left:6px solid;border-radius:10px;padding:12px 14px;margin:10px 0;background:#fff}
+.green{border-color:#1f9d55}.yellow{border-color:#e8b923}.red{border-color:#d64545}
+.sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+footer{max-width:1050px;margin:auto;padding:16px;color:var(--m);font-size:13px}
+section{display:none}section.on{display:block}small,.m{color:var(--m)}a{color:#1d4fa8}
+</style></head><body>
+<header><div class="bar"><div class="logo">Studeren in <b>Suriname</b></div>
+<nav id="nav"><a href="#home">Home</a><a href="#check">Geschiktheidscheck</a><a href="#opleidingen">Opleidingen &amp; niveaus</a><a href="#pakketten">Vakkenpakketten</a><a href="#faq">Veelgestelde vragen</a><a href="#bronnen">Bronnen</a></nav></div></header>
+<main>
+<section id="home"><div class="hero"><h1>Jouw toekomst begint hier.</h1>
+<p>Ontdek welke opleidingen je in Suriname kunt volgen, welke instellingen bij jou passen en wat je nodig hebt om toegelaten te worden.</p>
+<a class="btn" href="#opleidingen">Ontdek opleidingen</a> <a class="btn s" href="#check">Check mijn toelating</a></div>
+<div class="card"><label for="q">Zoek een opleiding, instelling, vak of diploma</label><input id="q" type="search" placeholder="bijv. Geneeskunde, VWO, Wiskunde 1, schakeljaar"><div id="qres"></div></div>
+<div class="grid"><div class="card"><h3>1. Kies je vooropleiding</h3><p>Diploma, pakket, vakken en cijfers.</p></div><div class="card"><h3>2. Bekijk wat past</h3><p>Groen, geel of rood, met de reden en de bron.</p></div><div class="card"><h3>3. Controleer bij de instelling</h3><p>Alleen de instelling beslist over toelating.</p></div></div></section>
+
+<section id="check"><h2>Waar kan ik studeren met mijn diploma?</h2>
+<div class="card"><div class="sub"><div><label for="dip">Diploma</label><select id="dip"><option value="">Kies…</option><option value="MULOA">MULO-A</option><option value="MULOB">MULO-B</option><option value="HAVO">HAVO</option><option value="VWO">VWO</option><option value="NATIN">NATIN</option><option value="IMEAO">IMEAO</option><option value="SCHAKEL">Schakeljaar AdeKUS</option><option value="MOA">MO-A-akte</option><option value="BACH">Bachelordiploma</option><option value="ANDER">Ander diploma</option></select></div>
+<div><label for="stat">Status</label><select id="stat"><option value="ok">Diploma behaald</option><option value="bezig">Nog bezig</option><option value="no">Niet behaald</option></select></div>
+<div><label for="pak">Vakkenpakket</label><select id="pak"><option>Weet ik niet / niet van toepassing</option><option>VWO P</option><option>VWO Q</option><option>VWO S</option><option>HAVO P1-A</option><option>HAVO P1-B</option><option>HAVO P2-A</option><option>HAVO P2-B</option><option>HAVO P1/R</option><option>HAVO P2/R</option></select></div></div>
+<label>Cijfers (1–10). Leeg laten = vak niet gevolgd.</label><div class="sub" id="subs"></div>
+<p class="m"><small>Het pakket wordt niet als criterium gebruikt; opleidingen noemen vakken. Zie "Vakkenpakketten" voor uitleg.</small></p><button class="btn" id="go">Toon resultaat</button></div><div id="out"></div></section>
+
+<section id="opleidingen"><h2>Opleidingen &amp; niveaus</h2>
+<div class="card"><div class="sub"><div><label for="fl">Niveau</label><select id="fl"><option value="">Alle niveaus</option></select></div><div><label for="ft">Zoek</label><input id="ft" type="search" placeholder="naam, instelling, diploma"></div></div>
+<p class="m"><small>Groene bronstatus = pagina van de instelling gelezen. "Secundaire bron" = Nuffic-beschrijving. Nog niet opgenomen: zie onderaan.</small></p></div>
+<div class="grid" id="opl"></div><div class="card" id="leads"></div></section>
+
+<section id="pakketten"><h2>Hoe werken vakkenpakketten?</h2>
+<div class="card"><p>Een <b>diploma</b> (MULO, HAVO, VWO) zegt welk niveau je hebt. Je <b>vakkenpakket</b> bepaalt welke examenvakken je daarbinnen hebt. Hoger onderwijs kijkt vaak naar allebei: het diploma en specifieke vakken, soms met een minimumcijfer of puntentotaal.</p>
+<h3>VWO</h3><ul><li>Examenvakken: Nederlands, Engels, Spaans, Aardrijkskunde, Geschiedenis, Economie I, Economie II, Wiskunde Q, Wiskunde 1, Wiskunde 2, Natuurkunde, Scheikunde, Biologie, Sociologie.</li><li>Minstens 7 examenvakken: Nederlands en Engels zijn verplicht, de overige vijf kies je via een pakket van de school.</li><li>Pakketletters: <b>P</b> (bevat Spaans), <b>Q</b> (bevat Economie I en II), <b>S</b> (bèta-pakket met Natuurkunde en Scheikunde). Soms met cijfer, zoals P1 of Q2.</li></ul>
+<h3>HAVO</h3><ul><li>Examenvakken: Nederlands, Engels, Spaans, Aardrijkskunde, Geschiedenis, Economie I, Economie II, Wiskunde P, Wiskunde R, Natuurkunde, Scheikunde, Biologie.</li><li>Minstens 6 examenvakken: Nederlands en Engels verplicht, de overige vier via een pakket: P1-A, P1-B, P2-A, P2-B, P1/R, P2/R. Spaans zit in alle P1-pakketten; Wiskunde P zit in P1-A en P2-A, Wiskunde R in de overige.</li><li>Op de 3-jarige HAVO heet het "profiel" en kies je na het eerste jaar.</li></ul>
+<h3>Hoe kom je aan een pakket?</h3><ul><li>MULO: vanaf klas 3 volg je de A- of B-richting, afhankelijk van je cijfers voor wiskunde en natuurkunde. Die richting bepaalt grotendeels welk pakket je later kunt volgen.</li><li>Het toelatingsexamen (VHN-toets) geeft aan voor welk niveau (HAVO, VWO, NATIN) en welk pakket je geslaagd bent.</li><li>Een school biedt vaak niet alle pakketten aan; plaatsing gebeurt centraal door het ministerie. Wisselen kan meestal tot eind oktober of het eerste kwartaal.</li></ul>
+<p><b>Waarom dit ertoe doet:</b> in een onderzoek (2023) zei ongeveer 1 op de 3 leerlingen dat hun pakket hen belemmert in de gewenste studie. Controleer daarom altijd de vakeisen van de opleiding.</p>
+<p class="m"><small>Bron: <a href="https://suconnect.nl/wp-content/uploads/2023/11/HET-STUDIEKEUZEPROCES-VAN-VOS-LEERLINGEN-webversie.pdf" target="_blank" rel="noopener">SuConnect.nl, onderzoeksrapport studiekeuzeproces VOS-leerlingen (okt. 2023)</a> · <span class="tag w">Secundaire bron</span>. Het nieuwe onderwijssysteem (VO-leerjaar 9 en 10 sinds 2021-2022) kan dit veranderen; de exacte gevolgen voor HAVO/VWO waren toen nog onduidelijk.</small></p></div></section>
+<section id="faq"><h2>Veelgestelde vragen</h2>
+<div class="card"><b>Kan ik met een MULO-diploma verder studeren?</b><p>Ja, volgens Nuffic via NATIN-MBO (MULO-B plus toelatingsexamen), IMEAO (MULO-A of B) of de lerarenopleiding De Nieuwe Leerkracht (MULO A/B).</p></div>
+<div class="card"><b>Wat kan ik met HAVO?</b><p>Volgens Nuffic o.a. PTC, AHKCO, IOL (MO-A), LOBO (met wiskunde en natuurkunde), JTV (met biologie en scheikunde) en het AdeKUS-schakeljaar.</p></div>
+<div class="card"><b>Wat is een schakeljaar?</b><p>Een jaar (Nuffic) om ontbrekende vooropleiding of vakken aan te vullen voor een AdeKUS-bachelor, met HAVO, VWO, NATIN, IMEAO of Getuigschrift Algemeen Vormende Fase. Niet elke opleiding laat toe via het schakeljaar.</p></div>
+<div class="card"><b>Verschil HBO en universiteit?</b><p>De AdeKUS biedt zowel HBO als wetenschappelijk onderwijs; de overige instellingen bieden HBO en soms MBO (Nuffic).</p></div></section>
+<section id="bronnen"><h2>Bronnen en verificatie</h2><div class="card" id="src"></div></section>
+</main>
+<footer>Deze website biedt algemene informatie over opleidingen en toelatingseisen in Suriname. De uiteindelijke toelating wordt bepaald door de betreffende onderwijsinstelling. Controleer altijd de meest recente officiële toelatingsvoorwaarden voordat je je aanmeldt.</footer>
+<script>
+const NOT="Deze informatie is momenteel niet officieel bevestigd. Neem contact op met de onderwijsinstelling.";
+const DN={MULOA:"MULO-A",MULOB:"MULO-B",HAVO:"HAVO",VWO:"VWO",NATIN:"NATIN",IMEAO:"IMEAO",SCHAKEL:"Schakeljaar AdeKUS",MOA:"MO-A-akte",BACH:"Bachelordiploma",ANDER:"Ander diploma"};
+const SUBJ=["Nederlands","Engels","Spaans","Wiskunde","Wiskunde Q","Wiskunde 1","Wiskunde 2","Wiskunde P","Wiskunde R","Sociologie","Biologie","Scheikunde","Natuurkunde","Economie I","Economie II","Geschiedenis","Aardrijkskunde"];
+const SRC={
+gk:["AdeKUS – Geneeskunde (gelezen, pagina uit 2017)","https://www.uvs.edu/universe_course/bacheloropleiding-in-geneeskunde-preklinische-fase/","Officieel gepubliceerd – actuele intake nog bevestigen"],
+bk:["AdeKUS – Bedrijfskunde (gelezen, pagina uit 2017)","https://www.uvs.edu/universe_course/bacheloropleiding-in-bedrijfskunde/","Officieel gepubliceerd – actuele intake nog bevestigen"],
+ta:["AdeKUS – Toelating en inschrijving (gelezen)","https://www.uvs.edu/studie/algemene-info/toelating-en-inschrijving/","Officieel gepubliceerd – actuele intake nog bevestigen"],
+nh:["Nuffic – Higher education Surinam","https://www.nuffic.nl/en/education-systems/surinam/higher-education","Secundaire bron"],
+nm:["Nuffic – Secondary vocational education Surinam","https://www.nuffic.nl/en/education-systems/surinam/secondary-vocational-education","Secundaire bron"],
+ah:["AdeKUS – Homepage (gelezen; nieuwsitems uit 2024)","https://www.uvs.edu/","Officieel gepubliceerd – actuele intake nog bevestigen"],
+pdf:["AdeKUS – Brochure Geneeskunde 2025 (niet op te halen)","https://www.uvs.edu/wp-content/uploads/2025/04/GENEESKUNDE-2025.pdf","Niet geverifieerd"],
+nova:["NOVA accreditatieregister (nog niet geraadpleegd)","https://novasur.org/accreditatie-register/","Niet geverifieerd"]};
+const I={adekus:"AdeKUS",ptc:"PTC",ahkco:"AHKCO",iol:"IOL",lobo:"LOBO",jtv:"JTV",natin:"NATIN-MBO",imeao:"IMEAO",nl:"De Nieuwe Leerkracht"};
+const P=[
+{n:"Bachelor Geneeskunde (preklinisch)",i:"adekus",lv:"Universitair (WO)",dg:"Doctoraal examen geneeskunde; daarna 2 jaar klinische fase",du:"4 jaar preklinisch",ac:["VWO","SCHAKEL"],rq:[[["Biologie"]],[["Natuurkunde"]],[["Scheikunde"]],[["Wiskunde 1"]]],pt:[["Biologie","Natuurkunde","Scheikunde","Wiskunde 1"],24],x:"Surinaamse nationaliteit en woonachtig in Suriname (ontheffing mogelijk). Numerus fixus en minimaal cijfer 6 per vak (volgens opdracht) niet bevestigd in de gelezen bron.",open:1,s:"gk",s2:"pdf"},
+{n:"Bachelor Bedrijfskunde",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts of Science (titel niet bevestigd)",du:"3 jaar",ac:["VWO"],rq:[[["Wiskunde","Wiskunde 1","Wiskunde Q"],6],[["Economie I"],6],[["Economie II"],6]],x:"Je opdracht noemt ook 18 punten; die staat niet op de gelezen pagina.",s:"bk"},
+{n:"Bachelor Agrarische Productie",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Biologie",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Bouwkunde",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Economie",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Elektrotechniek",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Fysiotherapie",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Volgens de AdeKUS-homepage geldt numerus fixus voor Geneeskunde en Fysiotherapie. Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Geowetenschappen",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Geschiedenis",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Infrastructuur / Civiele Techniek",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Milieuwetenschappen",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Rechten",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Sociologie",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Werktuigbouwkunde",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Wiskunde",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Scheikunde",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Public Administration",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Public Health",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Taal en Communicatie",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Bachelor Onderwijs- en Pedagogische Wetenschappen",i:"adekus",lv:"Universitair (WO)",dg:"Bachelor of Arts, Science of Laws (titel per opleiding niet bevestigd)",du:"meestal 3 jaar (Nuffic)",ac:["VWO"],rq:[],x:"Specifieke vakeisen staan op de opleidingspagina; die is nog niet gelezen. Of de opleiding nu nieuwe studenten toelaat is niet bevestigd.",open:1,s:"ta",s2:"ah"},
+{n:"Colloquium doctum (toegang zonder VWO)",i:"adekus",lv:"Toelatingsroute",dg:"Toegang tot een AdeKUS-opleiding bij gunstig resultaat",du:"toets, jaarlijks",ac:["ANDER"],rq:[],x:"AdeKUS meldde inschrijving voor collegejaar 2024/2025 voor personen zonder VWO; voorwaarden en actuele data nog niet gelezen.",open:1,s:"ah"},
+{n:"AdeKUS-masteropleidingen",i:"adekus",lv:"Master (WO)",dg:"Master of Arts, Master of Science, Master of Laws; Artsexamen (geneeskunde)",du:"2 jaar (geneeskunde 3 jaar)",ac:["BACH"],rq:[],x:"Per master gelden eigen eisen.",open:1,s:"nh"},
+{n:"Universitair schakeljaar",i:"adekus",lv:"Voorbereidend",dg:"Certificaat van het universitair schakeljaar",du:"1 jaar",ac:["HAVO","VWO","NATIN","IMEAO"],rq:[],x:"Vakken hangen af van de gewenste bachelor; ook Getuigschrift Algemeen Vormende Fase geldt. Niet elke opleiding laat via het schakeljaar toe.",open:1,s:"nh",s2:"ta"},
+{n:"Bachelor of Applied Technology (technische richtingen)",i:"ptc",lv:"HBO",dg:"Bachelor of Applied Technology",du:"3 tot 5 jaar",ac:["HAVO"],un:["VWO","NATIN","IMEAO"],rq:[],x:"Eisen per programma niet gelezen. Toegang met VWO, NATIN of IMEAO is niet bevestigd.",open:1,s:"nh"},
+{n:"Bachelor of Arts (Beeldende kunsten, Journalistiek en communicatie, Sociaal-cultureel vormingswerk)",i:"ahkco",lv:"HBO",dg:"Bachelor of Arts",du:"4 jaar (120 studiepunten)",ac:["HAVO"],un:["VWO"],rq:[],x:"Portfolio of praktijkexamen niet bevestigd.",open:1,s:"nh"},
+{n:"MO-A-akte (lerarenopleiding onderbouw)",i:"iol",lv:"HBO",dg:"MO-A-akte",du:"3 jaar (180 studiepunten)",ac:["HAVO"],un:["VWO"],rq:[],x:"Eisen per specialisatie niet gelezen.",open:1,s:"nh"},
+{n:"MO-B-akte (lerarenopleiding bovenbouw)",i:"iol",lv:"HBO",dg:"MO-B-akte",du:"1 tot 2 jaar",ac:["MOA"],rq:[],open:1,s:"nh"},
+{n:"LOBO lerarenopleiding beroepsonderwijs (bouwkunde, elektrotechniek, horeca, werktuigbouwkunde, wiskunde-mechanica-natuurkunde e.a.)",i:"lobo",lv:"HBO",dg:"LOBO-diploma",du:"3 jaar",ac:["HAVO"],un:["NATIN","IMEAO"],rq:[[["Wiskunde","Wiskunde 1"]],[["Natuurkunde"]]],x:"MBO in een relevante richting kan ook; de instelling kan andere diploma's toelaten.",open:1,s:"nh"},
+{n:"De Nieuwe Leerkracht (basisonderwijs)",i:"nl",lv:"MBO-niveau 4",dg:"Diploma De Nieuwe Leerkracht",du:"4 jaar",ac:["MULOA","MULOB"],rq:[],open:1,s:"nh"},
+{n:"Bachelor of Oral Health",i:"jtv",lv:"HBO",dg:"Bachelor of Oral Health (Oral Health Therapist)",du:"4 jaar",ac:["HAVO"],un:["VWO"],rq:[[["Biologie"]],[["Scheikunde"]]],x:"Minimumcijfers niet gelezen.",open:1,s:"nh"},
+{n:"NATIN-MBO (analisten, groen onderwijs, natuurtechniek, techniek)",i:"natin",lv:"MBO",dg:"NATIN-diploma (MBO niveau 4)",du:"4 jaar",ac:["MULOB"],rq:[],x:"Toelatingsexamen vereist; ander diploma kan door de instelling worden toegelaten.",open:1,s:"nm"},
+{n:"IMEAO (economie, marketing, secretarieel, statistiek, toerisme)",i:"imeao",lv:"MBO",dg:"IMEAO-diploma (MBO niveau 4)",du:"4 jaar",ac:["MULOA","MULOB"],rq:[],x:"Instelling kan ook andere diploma's toelaten.",open:1,s:"nm"}];
+const LEADS=["PTC-masters, UNASAT, FHR Institute, EFS College COVAB, Conservatorium, AMTO, Kaykoesyschool, praktijkcentra, IBW, Hogeschool ABC, SCA, SCHT, IMIT, IGSR, BSP, ACS, IBSAE, ODIBS, UTEC en IVMO"];
+const $=s=>document.querySelector(s);
+const sl=k=>`<small>Bron: <a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a> · <span class="tag w">${SRC[k][2]}</span></small>`;
+function show(){const h=(location.hash||"#home").slice(1);document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==h));document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.hash=="#"+h))}
+addEventListener("hashchange",show);show();
+$("#subs").innerHTML=SUBJ.map((s,k)=>`<div><label for="g${k}">${s}</label><input id="g${k}" type="number" min="1" max="10" step="0.1" inputmode="decimal"></div>`).join("");
+const gv=(g,alts)=>{for(const a of alts)if(g[a]!=null)return g[a];return null};
+function ev(p,d,stt,g){const w=[];let st;
+ if(p.ac.includes(d)||(p.un||[]).includes(d)){
+  const unc=!p.ac.includes(d);st=unc?"yellow":"green";
+  if(unc)w.push(`Toegang met ${DN[d]} is niet bevestigd; toegestaan volgens bron: ${p.ac.map(x=>DN[x]).join(", ")}.`);
+  const miss=[];(p.rq||[]).forEach(r=>{const a=r[0],m=r[1],v=gv(g,a);if(v==null)miss.push(a.join(" of "));else if(m&&v<m)miss.push(`${a[0]} (cijfer ${v}, minimaal ${m})`)});
+  if(miss.length)return{st:"red",w:["Ontbrekend of onvoldoende: "+miss.join(", ")+"."].concat(p.ac.includes("SCHAKEL")||p.n.includes("Geneeskunde")?["Een schakeljaar kan een route zijn; vraag het na."]:[])};
+  if(p.pt){const sum=p.pt[0].reduce((a,n)=>a+(g[n]||0),0);if(sum<p.pt[1])return{st:"red",w:[`${sum.toFixed(1)} van minimaal ${p.pt[1]} punten voor ${p.pt[0].join(", ")}.`]};w.push(`${sum.toFixed(1)} punten (minimaal ${p.pt[1]}) voor ${p.pt[0].join(", ")}.`)}
+  if(p.open){st="yellow";w.push(p.x||"Aanvullende eisen niet bevestigd.")}else if(p.x)w.push(p.x);
+  if(stt!="ok"){st=st=="red"?st:"yellow";w.push("Diploma nog niet behaald: toelating pas na diploma.")}
+  return{st,w}}
+ return{st:"red",w:[`Gevraagd diploma: ${p.ac.map(x=>DN[x]).join(", ")}.`+(p.n.includes("schakel")||p.i=="adekus"?" Het universitair schakeljaar kan een route zijn.":"")]}}
+$("#go").onclick=()=>{const d=$("#dip").value;if(!d){$("#out").innerHTML='<div class="card">Kies eerst je diploma.</div>';return}
+ const g={},bad=[];SUBJ.forEach((s,k)=>{const x=$("#g"+k).value;if(x!==""){const n=parseFloat(x);if(n>=1&&n<=10)g[s]=n;else bad.push(s)}});
+ if(bad.length){$("#out").innerHTML='<div class="card">Ongeldig cijfer (1–10): '+bad.join(", ")+'</div>';return}
+ const rs=P.map(p=>({p,...ev(p,d,$("#stat").value,g)})),L={green:"Je voldoet aan de gepubliceerde eisen",yellow:"Mogelijk toegankelijk",red:"Je voldoet momenteel niet aan de gepubliceerde eisen"};
+ let h='<p class="m">Voorlopig resultaat, geen officiële toelatingsbeslissing. Groen alleen bij volledig gepubliceerde eisen.</p>';
+ ["green","yellow","red"].forEach(k=>{const x=rs.filter(r=>r.st==k);h+=`<h3>${L[k]} (${x.length})</h3>`+(x.length?x.map(r=>`<div class="res ${k}"><b>${r.p.n}</b> <span class="tag">${I[r.p.i]}</span><span class="tag">${r.p.lv}</span><ul>${r.w.map(w=>`<li>${w}</li>`).join("")}</ul>${sl(r.p.s)}</div>`).join(""):'<p class="m">Geen.</p>')});
+ $("#out").innerHTML=h+`<div class="card"><b>Niet getoetst:</b> ${LEADS[0]}. ${NOT}</div>`};
+const lv=[...new Set(P.map(p=>p.lv))];$("#fl").innerHTML+=lv.map(l=>`<option>${l}</option>`).join("");
+function list(){const t=$("#ft").value.toLowerCase(),f=$("#fl").value;
+ const r=P.filter(p=>(!f||p.lv==f)&&(!t||(p.n+I[p.i]+p.dg+p.ac.map(x=>DN[x]).join(" ")).toLowerCase().includes(t)));
+ $("#opl").innerHTML=r.length?r.map(p=>`<div class="card"><h3>${p.n}</h3><span class="tag">${I[p.i]}</span><span class="tag">${p.lv}</span><span class="tag">${p.du}</span><p><b>Diploma te behalen:</b> ${p.dg}<br><b>Vooropleiding:</b> ${p.ac.map(x=>DN[x]).join(", ")}${p.rq.length?"<br><b>Vakken:</b> "+p.rq.map(r=>r[0].join(" of ")+(r[1]?" ≥"+r[1]:"")).join(", ")+(p.pt?`; samen ≥ ${p.pt[1]} punten`:""):""}${p.x?"<br><i>"+p.x+"</i>":""}</p>${sl(p.s)}${p.s2?"<br>"+sl(p.s2):""}<br><small>Accreditatie: niet bevestigd (NOVA niet geraadpleegd).</small></div>`).join(""):`<div class="card">Geen resultaten. ${NOT}</div>`}
+$("#ft").oninput=list;$("#fl").onchange=list;list();
+$("#leads").innerHTML="<b>Nog niet opgenomen (niet geverifieerd):</b> "+LEADS[0]+". "+NOT;
+$("#src").innerHTML=Object.values(SRC).map(b=>`<p><a href="${b[1]}" target="_blank" rel="noopener">${b[0]}</a><br><span class="tag w">${b[2]}</span></p>`).join("");
+$("#q").oninput=e=>{const t=e.target.value.toLowerCase().trim();if(!t){$("#qres").innerHTML="";return}
+ const h=P.filter(p=>(p.n+I[p.i]+p.dg+p.ac.map(x=>DN[x]).join(" ")+(p.rq||[]).map(r=>r[0].join(" ")).join(" ")).toLowerCase().includes(t)).map(p=>`<li><a href="#opleidingen">${p.n}</a> – ${I[p.i]}</li>`);
+ $("#qres").innerHTML=h.length?"<ul>"+h.join("")+"</ul>":`<p class="m">Geen resultaten. ${NOT}</p>`};
+</script></body></html>
